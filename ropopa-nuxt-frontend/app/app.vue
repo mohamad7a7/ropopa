@@ -1,0 +1,16 @@
+<script setup>
+const { locale, direction } = useLocale()
+
+useHead(() => ({
+  htmlAttrs: {
+    lang: locale.value,
+    dir: direction.value
+  }
+}))
+</script>
+
+<template>
+  <NuxtLayout>
+    <NuxtPage />
+  </NuxtLayout>
+</template>
