@@ -37,5 +37,12 @@ export default defineNuxtConfig({
         events: process.env.NUXT_PUBLIC_FRAPPE_METHODS_EVENTS || ''
       }
     }
+  },
+  modules: ['nuxt-og-image'],
+
+  ogImage: {
+    security: {
+      strict: true
+    }
   }
 })

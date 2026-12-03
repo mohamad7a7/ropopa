@@ -9,11 +9,12 @@
     "postinstall": "nuxt prepare"
   },
   "dependencies": {
+    "@takumi-rs/core": "^2.22.1",
     "nuxt": "4.7.1",
+    "nuxt-og-image": "^7.3.1",
     "vue": "^3.5.25",
     "vue-router": "^4.6.3"
   },
-  "devDependencies": {},
   "allowScripts": {
     "esbuild@0.28.2": true
   }
