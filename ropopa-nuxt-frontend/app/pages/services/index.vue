@@ -6,6 +6,10 @@ const { data: serviceList } = await useAsyncData('ropopa-services', () => getCol
 const list = computed(() => Array.isArray(serviceList.value) && serviceList.value.length ? serviceList.value : services)
 
 useSeoMeta({ title: 'Services & Capabilities', description: 'Industrial engineering, building design, architecture and product design capabilities by ROPOPA.' })
+defineOgImage('Ropopa.takumi', {
+  title: 'Services & Capabilities',
+  description: 'Industrial engineering, construction, architecture and product design.'
+})
 </script>
 
 <template>

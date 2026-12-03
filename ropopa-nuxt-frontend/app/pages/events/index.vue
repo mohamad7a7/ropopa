@@ -5,6 +5,10 @@ const { getCollection } = useFrappe()
 const { data: eventList } = await useAsyncData('ropopa-events', () => getCollection('events', events), { default: () => events })
 const list = computed(() => Array.isArray(eventList.value) && eventList.value.length ? eventList.value : events)
 useSeoMeta({ title: 'News & Events', description: 'News, events and industry gatherings from the ROPOPA team.' })
+defineOgImage('Ropopa.takumi', {
+  title: 'News & Events',
+  description: 'News, exhibitions and industry gatherings from the ROPOPA team.'
+})
 </script>
 
 <template>

@@ -5,6 +5,10 @@ const { getCollection } = useFrappe()
 const { data: projectList } = await useAsyncData('ropopa-projects', () => getCollection('projects', projects), { default: () => projects })
 const list = computed(() => Array.isArray(projectList.value) && projectList.value.length ? projectList.value : projects)
 useSeoMeta({ title: 'Projects', description: 'Explore ROPOPA project disciplines and focus areas across industrial control and the built environment.' })
+defineOgImage('Ropopa.takumi', {
+  title: 'Projects',
+  description: 'Selected project disciplines across industrial control and the built environment.'
+})
 </script>
 
 <template>

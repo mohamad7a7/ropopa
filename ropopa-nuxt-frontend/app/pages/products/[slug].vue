@@ -14,6 +14,10 @@ useSeoMeta({
   title: () => `${localized(product.value, locale.value, 'title')} — ROPOPA`,
   description: () => localized(product.value, locale.value, 'text')
 })
+defineOgImage('Ropopa.takumi', {
+  title: localized(product.value, locale.value, 'title'),
+  description: localized(product.value, locale.value, 'text')
+})
 </script>
 
 <template>

@@ -16,13 +16,14 @@ A redesigned, responsive, bilingual (English / Persian) Nuxt frontend for Roshan
 
 ## Run locally
 
-Use Node.js 20 or newer.
+Use Node.js `22.22.3+` or `24.15.0+` (the project has been prepared for the current Nuxt OG Image v7 renderer).
 
 ```bash
 npm install
 cp .env.example .env
-npm run dev
 ```
+
+Before starting Nuxt, follow the **Open Graph Images and Purge Token** section below and place both generated secrets in `.env`. Then run `npm run dev`. On Windows PowerShell, use `Copy-Item .env.example .env` instead of `cp`.
 
 The dev server listens on port `3000` and allows `frappe.localhost` and `ropopa.localhost` by default. Open the Nuxt site with the same hostname as your Frappe site (for example, `http://frappe.localhost:3000`) so browser session cookies can be shared across the two ports. Add other development hostnames to `NUXT_ALLOWED_HOSTS` in `.env` as needed.
 
@@ -101,3 +102,68 @@ npm run dev
 npm run build
 npm run preview
 ```
+
+## Open Graph Images and Purge Token
+
+`nuxt-og-image` v7 and the Takumi renderer are enabled. The homepage, about, services, products, projects, events, contact and service/product detail pages have generated Open Graph images. The production-safe template lives at `app/components/OgImage/Ropopa.takumi.vue`.
+
+### Configure secrets
+
+1. Install dependencies:
+
+```bash
+npm install
+```
+
+2. Generate the URL-signing secret:
+
+```bash
+npx nuxt-og-image generate-secret
+```
+
+Put the generated value in `.env` as `NUXT_APP_SECRET`. Keep it stable; changing it invalidates existing OG image URL signatures.
+
+3. Generate a separate admin key in Ubuntu/WSL:
+
+```bash
+openssl rand -hex 32
+```
+
+Put the result in `.env` as `NUXT_OG_PURGE_ADMIN_TOKEN`. Do not reuse the app secret, expose this key in client code, or commit it.
+
+4. Configure `.env`:
+
+```env
+NUXT_SITE_URL=http://frappe.localhost:3000
+NUXT_APP_SECRET=YOUR_GENERATED_APP_SECRET
+NUXT_OG_PURGE_ADMIN_TOKEN=YOUR_SEPARATE_ADMIN_TOKEN
+```
+
+For production, set `NUXT_SITE_URL=https://ropopa.com` and provide both secrets through the server environment.
+
+### Retrieve the Purge Token
+
+The admin endpoint only returns the derived purge token when the separate admin key is provided in the request header. Do not call this endpoint from browser-side code. In PowerShell:
+
+```powershell
+$headers = @{ 'x-og-purge-admin-token' = 'YOUR_NUXT_OG_PURGE_ADMIN_TOKEN' }
+$result = Invoke-RestMethod -Method Get -Uri 'http://frappe.localhost:3000/api/admin/og-image-purge-token' -Headers $headers
+$result.purgeToken
+```
+
+Append the returned token to the actual OG image URL:
+
+```text
+http://frappe.localhost:3000/_og/IMAGE_PATH?purge=YOUR_PURGE_TOKEN
+```
+
+Replace `IMAGE_PATH` with the image path from that page's `og:image` meta tag or the browser Network panel. A valid request drops the matching Nuxt OG Image internal cache entry and renders it again.
+
+**Security and behavior notes:**
+
+- The token endpoint requires the `x-og-purge-admin-token` header. If the admin key is not configured, the endpoint returns `404`.
+- Keep both secrets private and keep `.env` out of Git.
+- Runtime caching is disabled in `npm run dev`, so `?purge=` has no effect in development. Test with a production build/preview or the deployed site.
+- Purging clears only the internal Nitro/Nuxt OG Image cache. CDN edge caches (for example Cloudflare) and social-platform preview caches are separate and must be purged separately.
+
+Official docs: [Runtime Cache](https://nuxtseo.com/docs/og-image/guides/runtime-cache), [Installation](https://nuxtseo.com/docs/og-image/getting-started/installation).

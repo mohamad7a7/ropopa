@@ -16,6 +16,10 @@ const filteredProducts = computed(() => list.value.filter(product => {
 }))
 
 useSeoMeta({ title: 'Products & Industrial Equipment', description: 'Explore ROPOPA product categories for instrumentation, safety, electrical and mechanical equipment.' })
+defineOgImage('Ropopa.takumi', {
+  title: 'Products & Industrial Equipment',
+  description: 'Explore instrumentation, safety, electrical and mechanical equipment.'
+})
 </script>
 
 <template>

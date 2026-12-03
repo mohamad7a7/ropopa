@@ -1,5 +1,17 @@
 export default defineNuxtConfig({
   compatibilityDate: '2026-12-02',
+  modules: ['nuxt-og-image'],
+  site: {
+    url: process.env.NUXT_SITE_URL || 'http://frappe.localhost:3000',
+    name: 'ROPOPA'
+  },
+  ogImage: {
+    enabled: true,
+    cacheMaxAgeSeconds: 60 * 60 * 24 * 3,
+    security: {
+      strict: true
+    }
+  },
   devtools: { enabled: true },
   ssr: true,
   devServer: {
@@ -29,6 +41,7 @@ export default defineNuxtConfig({
     frappeBaseUrl: process.env.NUXT_FRAPPE_BASE_URL || 'http://frappe.localhost:8000',
     frappeAllowedMethods: process.env.NUXT_FRAPPE_ALLOWED_METHODS || '',
     frappeInquiryMethod: process.env.NUXT_FRAPPE_INQUIRY_METHOD || '',
+    ogPurgeAdminToken: process.env.NUXT_OG_PURGE_ADMIN_TOKEN || '',
     public: {
       frappeMethods: {
         services: process.env.NUXT_PUBLIC_FRAPPE_METHODS_SERVICES || '',
@@ -36,13 +49,6 @@ export default defineNuxtConfig({
         projects: process.env.NUXT_PUBLIC_FRAPPE_METHODS_PROJECTS || '',
         events: process.env.NUXT_PUBLIC_FRAPPE_METHODS_EVENTS || ''
       }
-    }
-  },
-  modules: ['nuxt-og-image'],
-
-  ogImage: {
-    security: {
-      strict: true
     }
   }
 })

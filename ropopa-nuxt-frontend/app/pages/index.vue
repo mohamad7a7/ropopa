@@ -10,6 +10,10 @@ useSeoMeta({
   title: 'Engineering & Industrial Solutions',
   description: 'ROPOPA connects engineering insight, trusted technology and thoughtful design across industrial supply, construction and design.'
 })
+defineOgImage('Ropopa.takumi', {
+  title: 'Engineering & Industrial Solutions',
+  description: 'Industrial supply, construction and thoughtful design by Roshan Poulad Pars.'
+})
 </script>
 
 <template>

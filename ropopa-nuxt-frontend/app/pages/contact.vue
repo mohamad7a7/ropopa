@@ -34,6 +34,10 @@ async function sendInquiry() {
 }
 
 useSeoMeta({ title: 'Contact ROPOPA', description: 'Contact Roshan Poulad Pars for industrial equipment, engineering services and construction projects.' })
+defineOgImage('Ropopa.takumi', {
+  title: 'Contact ROPOPA',
+  description: 'Talk to our team about equipment, engineering services and projects.'
+})
 </script>
 
 <template>

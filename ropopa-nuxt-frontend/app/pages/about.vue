@@ -2,6 +2,10 @@
 import { sectors, partners, clients, localized } from '~/data/site'
 const { copy, locale } = useSiteText()
 useSeoMeta({ title: 'About ROPOPA', description: 'Learn about Roshan Poulad Pars and its industrial, construction and design capabilities.' })
+defineOgImage('Ropopa.takumi', {
+  title: 'About ROPOPA',
+  description: 'Discover Roshan Poulad Pars, our approach, capabilities and partner network.'
+})
 </script>
 
 <template>
