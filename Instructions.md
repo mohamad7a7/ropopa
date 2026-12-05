@@ -1,10 +1,26 @@
-project goal is redesign ropopa.com website
+Project goal is redesign ropopa.com website.
 
-A. the frontend must be a NuxtJs (last version) in /frontend folder
-B. frappe (last version) works as backend in this project and nuxt js use frappe doctype with api
-C. ask me confirmation before creating doctype in frappe
-D. make sure my website is really SEO friendly
-E. make sure my website is really mobile responsive
-F. make sure my website is very modern and gorges with a lot of animations and attractive view because this website must impress viewers.
-G. ssr must be enable
-H. purge token must be enable
+The frontend of this website is in the legacy folder which is gitignored.
+Use the content and photos of that for the new website.
+
+A. The frontend must be NuxtJs (latest version) in the /frontend folder.
+
+B. Frappe works as the backend in this project and NuxtJs must use Frappe DocTypes through APIs.
+
+C. Ask me for confirmation before creating any new DocType in Frappe.
+
+D. Make sure my website is really SEO-friendly.
+
+E. Make sure my website is fully mobile responsive.
+
+F. Make sure my website has a very modern, gorgeous, and attractive design because it must impress viewers.
+
+G. SSR must be enabled.
+
+H. Purge token must be enabled.
+
+I. Preserve all original content, text, and images from the legacy website. Do not rewrite or remove anything.
+
+J. Make sure all pages and features work correctly and test the production build before finishing.
+
+K. Build the new frontend from scratch. Do not modify the legacy folder.
