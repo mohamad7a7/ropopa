@@ -19,8 +19,6 @@ G. SSR must be enabled.
 
 H. Purge token must be enabled.
 
-I. Preserve all original content, text, and images from the legacy website. Do not rewrite or remove anything.
+I. Make sure all pages and features work correctly and test the production build before finishing.
 
-J. Make sure all pages and features work correctly and test the production build before finishing.
-
-K. Build the new frontend from scratch. Do not modify the legacy folder.
+J. Build the new frontend from scratch. Do not modify the legacy folder.
