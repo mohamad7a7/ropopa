@@ -22,3 +22,5 @@ H. Purge token must be enabled.
 I. Make sure all pages and features work correctly and test the production build before finishing.
 
 J. Build the new frontend from scratch. Do not modify the legacy folder.
+
+K. All of photos must be WebP and icons must be SVG.
